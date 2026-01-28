@@ -12,7 +12,7 @@
 
     <style>
         body {
-            background: url('<c:url value="/images/bg4.png"/>') no-repeat center center fixed;
+            background: url('<c:url value="/images/bg12.png"/>') no-repeat center center fixed;
             background-size: cover;
             font-family: 'Segoe UI', sans-serif;
             color: #333;

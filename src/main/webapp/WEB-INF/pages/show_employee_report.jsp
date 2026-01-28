@@ -2,7 +2,7 @@
 <%@ page isELIgnored="false" %>
 <style>
     body {
-        background-image: url('<c:url value="/images/bg2.png"/>');
+        background-image: url('<c:url value="/images/bg12.png"/>');
         background-size: cover;      /* Full-screen background */
         background-repeat: no-repeat;
         background-attachment: fixed; /* Background stays while scrolling */
@@ -39,14 +39,14 @@
                     <td>${emp.deptno}</td>
                     <td>
                         <a href="<c:url value='emp_edit?no=${emp.empno}'/>">
-                            <img src="<c:url value='/images/edit.png'/>" width="30" height="30" alt="Edit"> Edit
+                            <img src="<c:url value='/images/edit1.png'/>" width="30" height="30" alt="Edit"> Edit
                         </a>
 
                         &nbsp;&nbsp;
 
                         <a href="<c:url value='emp_delete?no=${emp.empno}'/>"
                            onclick="return confirm('Are you sure you want to delete this employee?');">
-                            <img src="<c:url value='/images/delete.png'/>" width="30" height="30" alt="Delete"> Delete
+                            <img src="<c:url value='/images/delete1.png'/>" width="30" height="30" alt="Delete"> Delete
                         </a>
                     </td>
                 </tr>
@@ -85,10 +85,10 @@
 
 <center>
     <a href="emp_add">
-        <img src="<c:url value='/images/add.png'/>" width="40px" height="50px" alt="Add Employee"> Add Employee
+        <img src="<c:url value='/images/add1.png'/>" width="40px" height="50px" alt="Add Employee"> Add Employee
     </a>
     &nbsp;&nbsp;&nbsp;
     <a href="./">
-        <img src="<c:url value='/images/home.png'/>" width="40px" height="50px" alt="Home"> Home
+        <img src="<c:url value='/images/home1.png'/>" width="40px" height="50px" alt="Home"> Home
     </a>
 </center>

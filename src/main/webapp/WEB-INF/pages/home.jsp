@@ -8,7 +8,7 @@
     <style>
        
         body {
-            background-image: url('<c:url value="/images/bg1.png"/>');
+            background-image: url('<c:url value="/images/bg14.png"/>');
             background-size: cover;
             background-repeat: no-repeat;
             background-attachment: fixed;
@@ -60,7 +60,7 @@
 
    
     <div class="report-img">
-        <img src="<c:url value='/images/report.png'/>" width="400" height="400" alt="Image not found">
+        <img src="<c:url value='/images/bg14.png'/>" width="400" height="400" alt="Image not found">
     </div>
 </body>
 </html>

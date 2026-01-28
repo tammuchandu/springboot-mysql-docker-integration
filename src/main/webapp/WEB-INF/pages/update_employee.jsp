@@ -11,7 +11,7 @@
 <style>
     body {
         font-family: Arial, sans-serif;
-        background-image: url('<c:url value="/images/bg2.png"/>');
+        background-image: url('<c:url value="/images/bg13.png"/>');
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
