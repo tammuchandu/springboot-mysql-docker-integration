@@ -3,121 +3,100 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>Register Employee</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
     <style>
         body {
-            background: url('<c:url value="/images/bg12.png"/>') no-repeat center center fixed;
+            background: url('<c:url value="/images/bg12.png"/>')
+                        no-repeat center center fixed;
             background-size: cover;
-            font-family: 'Segoe UI', sans-serif;
-            color: #333;
-            min-height: 200vh;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.9);
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 40px;
             border-radius: 15px;
-            box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
-            margin-top: 20px;
-        }
-
-        /* Form container: slightly left-shifted */
-        .right-block {
             width: 450px;
-            margin-left: auto; 
-            margin-right: 80px; /* decreased from 120px to shift left */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
 
-        /* Titles slightly left of the form */
-        .main-title {
-            color: #fff;
-            font-size: 32px;
-            font-weight: bold;
-            text-align: right;
-            margin-right: 160px; /* a bit less than form's margin-right */
-            text-shadow: 1px 1px 2px black;
-        }
-
-        .sub-title {
-            color: #fff;
-            font-size: 22px;
-            text-align: right;
-            margin-right: 150px; /* a bit less than form's margin-right */
-            margin-top: -5px;
-            margin-bottom: 15px;
-            text-shadow: 1px 1px 2px black;
-        }
-
-        @media (max-width: 576px) {
-            .right-block {
-                width: 100%;
-                margin-right: 0;
-            }
-            .main-title, .sub-title {
-                text-align: center;
-                margin-right: 0;
-            }
+        .error {
+            color: red;
+            font-size: 14px;
         }
     </style>
 </head>
 
 <body>
 
-    <h1 class="main-title">Employee Portal</h1>
-    <h2 class="sub-title">Employee Registration Form</h2>
+<div class="overlay">
+    <div class="form-card">
 
-    <div class="right-block">
-        <div class="card p-4">
-            <div class="card-body">
+        <h3 class="text-center mb-4 text-primary">
+            Employee Registration
+        </h3>
 
-                <form:form modelAttribute="emp" method="post" action="emp_add">
+        <form:form modelAttribute="emp"
+                   method="post"
+                   action="${pageContext.request.contextPath}/emp_add">
 
-                    <div class="mb-3">
-                        <label class="form-label">Employee Name</label>
-                        <form:input path="ename" class="form-control" placeholder="Enter employee name"/>
-                        <form:errors path="ename" cssClass="error"/>
-                    </div>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <form:input path="ename" cssClass="form-control"/>
+                <form:errors path="ename" cssClass="error"/>
+            </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Job Title</label>
-                        <form:input path="job" class="form-control" placeholder="Enter job title"/>
-                        <form:errors path="job" cssClass="error"/>
-                    </div>
+            <div class="mb-3">
+                <label class="form-label">Job</label>
+                <form:input path="job" cssClass="form-control"/>
+                <form:errors path="job" cssClass="error"/>
+            </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Salary</label>
-                        <form:input path="sal" class="form-control" placeholder="Enter salary"/>
-                        <form:errors path="sal" cssClass="error"/>
-                    </div>
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <form:input path="sal" cssClass="form-control"/>
+                <form:errors path="sal" cssClass="error"/>
+            </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Department Number</label>
-                        <form:input path="deptno" class="form-control" placeholder="Enter department number"/>
-                        <form:errors path="deptno" cssClass="error"/>
-                    </div>
+            <div class="mb-4">
+                <label class="form-label">Department No</label>
+                <form:input path="deptno" cssClass="form-control"/>
+                <form:errors path="deptno" cssClass="error"/>
+            </div>
 
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-success btn-lg">Register</button>
-                        <a href="emp_report" class="btn btn-secondary btn-lg ms-2">Back</a>
-                    </div>
+            <div class="d-flex justify-content-between">
 
-                </form:form>
+                <!-- Back Button -->
+                <a href="${pageContext.request.contextPath}/emp_report"
+                   class="btn btn-secondary">
+                    Back
+                </a>
 
-                <c:if test="${not empty resultMsg}">
-                    <div class="alert alert-success mt-3 text-center">
-                        ${resultMsg}
-                    </div>
-                </c:if>
+                <!-- Register Button -->
+                <input type="submit"
+                       value="Register"
+                       class="btn btn-success">
 
             </div>
-        </div>
-    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        </form:form>
+
+    </div>
+</div>
+
 </body>
 </html>

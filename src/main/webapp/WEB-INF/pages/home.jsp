@@ -4,63 +4,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Employee Report</title>
+    <title>Employee Management System</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
     <style>
-       
         body {
-            background-image: url('<c:url value="/images/bg14.png"/>');
+            background: url('<c:url value="/images/bg14.png"/>')
+                        no-repeat center center fixed;
             background-size: cover;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-position: center;
-            font-family: Arial, sans-serif;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 15px;
             text-align: center;
-            margin-top: 80px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
 
-       
-        h1 a {
-            text-decoration: none;
-            font-size: 2.5em;
-            background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: rainbow 3s linear infinite;
+        .home-card h1 {
+            font-weight: 700;
         }
 
-        @keyframes rainbow {
-            to {
-                background-position: 100% center;
-            }
+        .btn-custom {
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
         }
-
-        
-        .welcome {
-            color: orange;
-            font-size: 2em;
-            margin-top: 50px;
-        }
-
-       
-       .report-img {
-    margin-top: 5px;    /* FIXED */
-    text-align: center;
-}
-
     </style>
 </head>
 
 <body>
-   
-    <h1><a href="emp_report">Get Employee Data</a></h1>
 
-    
-    <h1 class="welcome">Welcome to Our Website</h1>
+<div class="overlay">
+    <div class="home-card">
 
-   
-    <div class="report-img">
-        <img src="<c:url value='/images/bg14.png'/>" width="400" height="400" alt="Image not found">
+        <h1 class="mb-3 text-primary">
+            Employee Management System
+        </h1>
+
+        <p class="lead text-muted mb-4">
+            Manage employee records efficiently and professionally
+        </p>
+
+        <a href="${pageContext.request.contextPath}/emp_report"
+           class="btn btn-success btn-custom">
+            View Employees
+        </a>
+
+        <a href="${pageContext.request.contextPath}/emp_add"
+           class="btn btn-outline-primary btn-custom ms-3">
+            Add Employee
+        </a>
+
     </div>
+</div>
+
 </body>
 </html>

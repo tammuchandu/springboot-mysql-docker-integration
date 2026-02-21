@@ -1,29 +1,44 @@
 package com.nt.model;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import lombok.Data;
+
 @Entity
 @Table(name = "emp")
-@Data
 public class Employee {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer empno;
 
-    @Column(length = 20, nullable = false)
+    @NotNull(message = "Department number is required")
+    private Integer deptno;
+
     @NotBlank(message = "Employee name is required")
-    @Size(min = 3, max = 20, message = "Name must be between 3 and 20 characters")
+    @Size(max = 50, message = "Employee name must be at most 50 characters")
     private String ename;
 
-    @Column(length = 20, nullable = false)
-    @NotBlank(message = "Job title is required")
+    @NotBlank(message = "Job is required")
+    @Size(max = 50, message = "Job must be at most 50 characters") // increased from 20 to 50
+    @Column(length = 50) // ensures DB column length matches
     private String job;
 
     @NotNull(message = "Salary is required")
-    @Min(value = 1000, message = "Salary must be at least 1000")
     private Float sal;
 
-    @NotNull(message = "Department number is required")
-    private Integer deptno;
+    // Getters and Setters
+    public Integer getEmpno() { return empno; }
+    public void setEmpno(Integer empno) { this.empno = empno; }
+
+    public Integer getDeptno() { return deptno; }
+    public void setDeptno(Integer deptno) { this.deptno = deptno; }
+
+    public String getEname() { return ename; }
+    public void setEname(String ename) { this.ename = ename; }
+
+    public String getJob() { return job; }
+    public void setJob(String job) { this.job = job; }
+
+    public Float getSal() { return sal; }
+    public void setSal(Float sal) { this.sal = sal; }
 }

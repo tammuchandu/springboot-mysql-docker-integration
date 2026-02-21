@@ -1,5 +1,4 @@
 package com.nt.Controller;
-
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -56,6 +55,8 @@ public class EmployeeOperationsController {
 
     @GetMapping("/emp_report")
     public String showEmployeeReport(
+    		/*is a Spring annotation used in Spring Data (especially Spring Data JPA) 
+    		 * to set default pagination values when handling pageable requests in a controller.*/
             @PageableDefault(page = 0, size = 3, sort = "empno", direction = Sort.Direction.ASC) Pageable pageable,
             Map<String, Object> map) {
 

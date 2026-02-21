@@ -1,156 +1,108 @@
 <%@ page isELIgnored="false" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="frm" %>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Update Employee</title>
+    <title>Update Employee</title>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-image: url('<c:url value="/images/bg13.png"/>');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        margin: 0;
-        padding: 0;
-    }
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    .form-box {
-        width: 450px;
-        margin: 80px auto;
-        background: rgba(255, 255, 255, 0.92);
-        color: #333;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(3px);
-    }
+    <style>
+        body {
+            background: url('<c:url value="/images/bg13.png"/>')
+                        no-repeat center center fixed;
+            background-size: cover;
+        }
 
-    h1 {
-        text-align: center;
-        color: #222;
-        margin-bottom: 15px;
-    }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    table {
-        width: 100%;
-    }
+        .form-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            width: 500px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
 
-    td {
-        padding: 8px;
-        font-weight: bold;
-    }
-
-    input[type="text"], 
-    input[type="number"] {
-        width: 100%;
-        padding: 7px;
-        border: 1px solid #aaa;
-        border-radius: 5px;
-        font-size: 14px;
-    }
-
-    .error {
-        color: red;
-        font-size: 0.85em;
-        font-weight: normal;
-    }
-
-    .buttons {
-        text-align: center;
-        margin-top: 15px;
-    }
-
-    input[type="submit"], 
-input[type="button"] {
-    padding: 10px 18px;
-    border: 2px solid #007bff;
-    border-radius: 6px;
-    font-size: 15px;
-    cursor: pointer;
-    margin: 0 6px;
-    transition: 0.3s;
-    background-color: white;
-    color: #007bff !important;     /* TEXT BLUE */
-    font-weight: bold;
-}
-
-input[type="submit"]:hover,
-input[type="button"]:hover {
-    background-color: #007bff;
-    color: white !important;       /* TEXT TURNS WHITE ON HOVER */
-}
-
-
-   .msg {
-    text-align: center;
-    font-size: 1.1em;
-    font-weight: bold;
-    color: yellow;
-    text-shadow: 0 0 8px black;
-}
-
-</style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="form-box">
-    <h1>Update Employee</h1>
+<div class="overlay">
+    <div class="form-card">
 
-    <c:if test="${not empty resultMsg}">
-        <div class="msg">${resultMsg}</div>
-    </c:if>
+        <h3 class="text-center mb-4 text-warning">
+            Update Employee Details
+        </h3>
 
-    <frm:form modelAttribute="emp" action="emp_update" method="post">
-        <table>
-            <tr>
-                <td>Employee No:</td>
-                <td><frm:input path="empno" readonly="true"/></td>
-            </tr>
+        <form:form modelAttribute="emp"
+                   method="post"
+                   action="${pageContext.request.contextPath}/emp_update">
 
-            <tr>
-                <td>Employee Name:</td>
-                <td>
-                    <frm:input path="ename"/>
-                    <frm:errors path="ename" cssClass="error"/>
-                </td>
-            </tr>
+            <div class="mb-3">
+                <label class="form-label">Employee No</label>
+                <form:input path="empno"
+                            cssClass="form-control"
+                            readonly="true"/>
+            </div>
 
-            <tr>
-                <td>Job:</td>
-                <td>
-                    <frm:input path="job"/>
-                    <frm:errors path="job" cssClass="error"/>
-                </td>
-            </tr>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <form:input path="ename" cssClass="form-control"/>
+                <form:errors path="ename" cssClass="error"/>
+            </div>
 
-            <tr>
-                <td>Salary:</td>
-                <td>
-                    <frm:input path="sal"/>
-                    <frm:errors path="sal" cssClass="error"/>
-                </td>
-            </tr>
+            <div class="mb-3">
+                <label class="form-label">Job</label>
+                <form:input path="job" cssClass="form-control"/>
+                <form:errors path="job" cssClass="error"/>
+            </div>
 
-            <tr>
-                <td>Dept No:</td>
-                <td>
-                    <frm:input path="deptno"/>
-                    <frm:errors path="deptno" cssClass="error"/>
-                </td>
-            </tr>
-        </table>
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <form:input path="sal" cssClass="form-control"/>
+                <form:errors path="sal" cssClass="error"/>
+            </div>
 
-        <div class="buttons">
-            <input type="submit" value="Update Employee">
-            <input type="button" value="Cancel" onclick="window.location.href='emp_report';">
+            <div class="mb-4">
+                <label class="form-label">Department No</label>
+                <form:input path="deptno" cssClass="form-control"/>
+                <form:errors path="deptno" cssClass="error"/>
+            </div>
 
-        </div>
-    </frm:form>
+            <div class="d-flex justify-content-between">
+
+                <!-- Cancel Button -->
+                <a href="${pageContext.request.contextPath}/emp_report"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <!-- Update Button -->
+                <input type="submit"
+                       value="Update"
+                       class="btn btn-warning">
+
+            </div>
+
+        </form:form>
+
+    </div>
 </div>
 
 </body>
